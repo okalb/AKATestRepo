@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Adatum Corporation</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Forecast.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="shell-header">
+        <a class="brand" asp-page="/Index">Adatum Corporation <span>Attendance intelligence</span></a>
+        <nav aria-label="Main navigation">
+            <a asp-page="/Index" aria-current="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "page" : null)">Investigations</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span>@User.Identity.Name / @(User.IsInRole("Coach") ? "Data scientist" : "Analyst")</span>
+                <form method="post" asp-page="/Logout"><button class="secondary" type="submit">Sign out</button></form>
+            }
+        </nav>
+    </header>
+    <div class="container">
+        <main id="content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>Adatum Corporation / Synthetic analytical reference / Human-owned model decisions</footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

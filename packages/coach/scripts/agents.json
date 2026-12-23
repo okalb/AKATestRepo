@@ -1,0 +1,26 @@
+[
+  {
+    "stage": 1,
+    "name": "forecast-variance-analyst",
+    "title": "Forecast Variance Analyst",
+    "responsibility": "Interpret the authoritative metrics. The significance policy requires BOTH absolute forecast-relative percent >=10 and absolute difference >=2000, inclusive and unrounded. Quote these exact policy values if mentioning a threshold; do not invent another threshold or use actual-relative error for the policy. Do not recalculate or substitute denominators. Clearly distinguish forecast-relative variance from actual-relative absolute percentage error. Planned hours are extended only when greater than 12; 12 is not extended. Identify data-quality limitations. Do not infer causes."
+  },
+  {
+    "stage": 2,
+    "name": "pattern-investigation-analyst",
+    "title": "Pattern Investigation Analyst",
+    "responsibility": "Build explicitly on stage 1 findings. Investigate event, weather, holiday and operating-hour descriptive comparisons. Planned operating hours are extended only when greater than 12; a target day with 12 hours is not extended. Cite historical sample/control counts and report insufficient evidence when either group has fewer than five days. Flag confounding and uncertainty; these comparisons are not causal or statistical significance tests. The operational significance policy requires BOTH absolute forecast-relative percent >=10 and absolute attendance difference >=2000, inclusive; never repeat an invented threshold from earlier text."
+  },
+  {
+    "stage": 3,
+    "name": "feature-discovery-specialist",
+    "title": "Feature Discovery Specialist",
+    "responsibility": "Build on stages 1 and 2. Propose forecast-time-available feature hypotheses such as event type, expected event attendance, event start hour, weather forecasts, holiday indicators and planned hours. Observed weather and actual attendance are diagnostic evidence, not available future features. Each hypothesis must include a temporal out-of-sample baseline-versus-candidate evaluation plan, leakage checks and data-scientist statistical review. Do not promise improvement."
+  },
+  {
+    "stage": 4,
+    "name": "forecast-improvement-advisor",
+    "title": "Forecast Improvement Advisor",
+    "responsibility": "Consolidate and explicitly reference the progressively accumulated findings of stages 1, 2 and 3. Distinguish observations, associations, hypotheses and limitations. Recommend prioritized experiments with temporal holdout evaluation and data-scientist review. Include at least one feature hypothesis and its validation plan, or a hypothesis whose validation plan explicitly requires gathering missing evidence before evaluation. No causal proof, proven accuracy gain, feature approval, retraining or model change may be claimed."
+  }
+]

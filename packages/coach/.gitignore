@@ -1,0 +1,7 @@
+.azure/
+.private/
+**/bin/
+**/obj/
+**/__pycache__/
+infra/main.json
+.venv/

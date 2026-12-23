@@ -1,0 +1,6 @@
+name: universal-03-forecast-accuracy-starter
+metadata:
+  template: forecast-minimum-starter@1.0.0
+infra:
+  provider: bicep
+  path: infra

@@ -1,0 +1,50 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Forecast investigation";
+}
+<p class="eyebrow">Media &amp; Communications / Entertainment / Generic workflow</p>
+<h1>From forecast surprise to a testable hypothesis</h1>
+<p class="lede">Investigate attendance with four specialists, one developing body of evidence,
+    and a data scientist's final review.</p>
+<p class="notice">Synthetic reference only. No real Universal Orlando records.
+    Recommendations never retrain or change a forecasting model.</p>
+<section aria-labelledby="investigate">
+    <h2 id="investigate">Start an investigation</h2>
+    <p>@Model.Days.Count daily observations. Baseline case: 18 November 2026,
+        45,000 forecast / 53,000 actual. Threshold: both 10% and 2,000 visitors.</p>
+    <form method="post" class="investigation-form">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Date">Attendance date</label>
+        <input asp-for="Date" type="date" min="2024-11-19" max="2026-11-18" required />
+        <label asp-for="Question">Question for the analytical team</label>
+        <textarea asp-for="Question" maxlength="1000" rows="3" required></textarea>
+        <button type="submit" data-investigate>Investigate with four Foundry agents</button>
+        <p role="status" id="run-status">Up to 180 seconds. Missing configuration and upstream failures stop the chain.</p>
+    </form>
+</section>
+<section aria-labelledby="history">
+    <h2 id="history">Investigation history</h2>
+    @if (Model.Investigations.Count == 0)
+    {
+        <p>No investigations yet. Start with the baseline date above.</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Case</th><th>Date</th><th>Owner</th><th>Status</th><th>Stages</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Investigations)
+                {
+                    <tr>
+                        <td><a asp-page="/Investigation" asp-route-id="@item.Id">Investigation @item.Id</a></td>
+                        <td>@item.Evidence.Day.Date</td><td>@item.Owner</td>
+                        <td>@item.Status</td><td>@item.Stages.Length / 4</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

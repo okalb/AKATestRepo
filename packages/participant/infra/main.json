@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "5479626596313343558"
+    }
+  },
+  "parameters": {
+    "environmentName": {
+      "type": "string",
+      "metadata": {
+        "description": "Explicit team azd environment; its resource group must be rg-{environmentName}."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/tags",
+      "apiVersion": "2024-03-01",
+      "name": "default",
+      "properties": {
+        "tags": {
+          "Environment": "[parameters('environmentName')]",
+          "ManagedBy": "azd",
+          "Project": "universal-03-forecast-accuracy",
+          "SecurityControl": "Ignore"
+        }
+      },
+      "metadata": {
+        "description": "Tag the isolated learner resource group without creating completed workload resources."
+      }
+    }
+  ],
+  "outputs": {
+    "AZURE_RESOURCE_GROUP": {
+      "type": "string",
+      "metadata": {
+        "description": "Isolation boundary only; no application or agent is configured."
+      },
+      "value": "[resourceGroup().name]"
+    }
+  }
+}

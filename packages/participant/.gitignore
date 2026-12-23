@@ -1,0 +1,4 @@
+.azure/
+.private/
+**/__pycache__/
+infra/main.json

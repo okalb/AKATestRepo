@@ -1,0 +1,14 @@
+@page
+@model Forecast.Web.Pages.LoginModel
+@{ ViewData["Title"] = "Sign in"; }
+<h1>Sign in to attendance intelligence</h1>
+<p>Use your privately delivered local application account, not your Microsoft password.</p>
+<form method="post" class="login-form">
+    <div asp-validation-summary="All" role="alert"></div>
+    <label asp-for="Username">Username</label>
+    <input asp-for="Username" autocomplete="username" maxlength="64" required />
+    <label asp-for="Password">Password</label>
+    <input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required />
+    <button type="submit">Sign in</button>
+</form>
+<p>Five failed attempts lock an account for 15 minutes. Sessions expire after 30 minutes.</p>

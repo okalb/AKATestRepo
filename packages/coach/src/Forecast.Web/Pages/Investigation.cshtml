@@ -1,0 +1,84 @@
+@page
+@using System.Text.Json
+@using Forecast.Web.Models
+@model Forecast.Web.Pages.InvestigationModel
+@{ ViewData["Title"] = $"Investigation {Model.Item.Id}"; }
+<p><a asp-page="/Index">Back to investigations</a></p>
+<h1>Investigation @Model.Item.Id / @Model.Item.Evidence.Day.Date</h1>
+<p class="status">@Model.Item.Status / @Model.Item.Stages.Length of 4 stages</p>
+<p>@Model.Item.Question</p>
+@if (Model.Item.Error is not null)
+{
+    <p class="error" role="alert">@Model.Item.Error No completed recommendation is available.</p>
+}
+<section>
+    <h2>Deterministic evidence</h2>
+    <dl class="metrics">
+        <div><dt>Forecast</dt><dd>@Model.Item.Evidence.Day.Forecast.ToString("N0")</dd></div>
+        <div><dt>Actual</dt><dd>@Model.Item.Evidence.Day.Actual?.ToString("N0")</dd></div>
+        <div><dt>Difference</dt><dd>@Model.Item.Evidence.Metrics.Difference.ToString("+0;-0;0")</dd></div>
+        <div><dt>Forecast-relative variance</dt><dd>@Model.Item.Evidence.Metrics.ForecastRelativePercent.ToString("F1")%</dd></div>
+        <div><dt>Actual-relative APE</dt><dd>@(Model.Item.Evidence.Metrics.ActualRelativeApe?.ToString("F1") ?? "Undefined")%</dd></div>
+    </dl>
+    <p>Investigation threshold met: @Model.Item.Evidence.Metrics.Significant.
+        Earlier observations: @Model.Item.Evidence.HistoricalDays. Thresholds are not statistical significance tests.</p>
+    <details><summary>Inspect synthetic evidence packet and sample counts</summary>
+        <pre>@JsonSerializer.Serialize(Model.Item.Evidence, ContractJson.Options)</pre>
+    </details>
+</section>
+<section>
+    <h2>Progressive analytical findings</h2>
+    <p>Each specialist receives all preceding validated findings. These are analytical summaries, not private reasoning.</p>
+    @foreach (var stage in Model.Item.Stages)
+    {
+        <article class="stage">
+            <h3>@stage.Stage. @stage.AgentName</h3>
+            <p>@stage.Report.Summary</p>
+            <p>Evidence: @string.Join(", ", stage.Report.EvidenceIds)</p>
+            @foreach (var hypothesis in stage.Report.Hypotheses)
+            {
+                <h4>Hypothesis: @hypothesis.Feature</h4>
+                <p>@hypothesis.Rationale</p><p><strong>Validation plan:</strong> @hypothesis.ValidationPlan</p>
+            }
+            <ul>@foreach (var caveat in stage.Report.Caveats) { <li>@caveat</li> }</ul>
+            <details><summary>Audit receipt</summary>
+                <dl>
+                    <dt>Pinned version</dt><dd>@stage.AgentVersion</dd>
+                    <dt>Foundry response</dt><dd>@stage.ResponseId</dd>
+                    <dt>Input SHA-256</dt><dd class="digest">@stage.InputHash</dd>
+                    <dt>Prior handoff SHA-256</dt><dd class="digest">@stage.PreviousHash</dd>
+                    <dt>Handoff SHA-256</dt><dd class="digest">@stage.HandoffHash</dd>
+                </dl>
+            </details>
+        </article>
+    }
+</section>
+<section>
+    <h2>Data scientist review</h2>
+    <p class="notice">Correlation is not causation. Accepting a recommendation records analytical review only.
+        Feature selection, statistical validation and model changes remain human-controlled outside this app.</p>
+    @if (Model.Item.Review is not null)
+    {
+        <p>@Model.Item.Review.Decision by @Model.Item.Review.Reviewer at @Model.Item.Review.ReviewedAtUtc</p>
+        <p>@Model.Item.Review.Notes</p>
+    }
+    else if (User.IsInRole("Coach") && Model.Item.Status == "Awaiting review")
+    {
+        <form method="post">
+            <div asp-validation-summary="All" role="alert"></div>
+            <label asp-for="Decision">Recommendation disposition</label>
+            <select asp-for="Decision" required>
+                <option value="">Select a decision</option>
+                <option value="Accepted">Accept for further statistical investigation</option>
+                <option value="Rejected">Reject recommendation</option>
+            </select>
+            <label asp-for="Notes">Review rationale and next analytical step</label>
+            <textarea asp-for="Notes" maxlength="2000" rows="3" required></textarea>
+            <button type="submit">Record human review</button>
+        </form>
+    }
+    else
+    {
+        <p>Only a data-scientist coach may review a completed four-stage investigation.</p>
+    }
+</section>

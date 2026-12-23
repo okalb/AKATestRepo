@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "principalId": { "value": "${AZURE_PRINCIPAL_ID}" },
+    "administratorControlAccess": { "value": "${AZURE_ADMINISTRATOR_CONTROL_ACCESS}" },
+    "modelName": { "value": "${AZURE_MODEL_NAME}" },
+    "modelVersion": { "value": "${AZURE_MODEL_VERSION}" },
+    "modelDeploymentType": { "value": "${AZURE_MODEL_DEPLOYMENT_TYPE}" }
+  }
+}
